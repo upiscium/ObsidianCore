@@ -12,8 +12,17 @@
 ```meta-bind-embed
 [[idea-buttons]]
 ```
+## Active
 ```meta-bind-embed
 [[workspace-idea-table]]
+```
+## Adopted
+```meta-bind-embed
+[[workspace-adopted-idea-table]]
+```
+## Archived
+```meta-bind-embed
+[[workspace-archived-idea-table]]
 ```
 # 🔗 Linked Projects
 `BUTTON[create-workspace-project]` `BUTTON[open-project-hub]`

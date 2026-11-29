@@ -80,9 +80,12 @@
         "98-System/02-embed/03-table/archived-workspace-note-table.md",
         "98-System/02-embed/03-table/high-priority-project-table.md",
         "98-System/02-embed/03-table/project-github-status.md",
+        "98-System/02-embed/03-table/project-adopted-idea-table.md",
         "98-System/02-embed/03-table/project-idea-table.md",
         "98-System/02-embed/03-table/recent-active-idea-table.md",
         "98-System/02-embed/03-table/updated-knowledge-table.md",
+        "98-System/02-embed/03-table/workspace-adopted-idea-table.md",
+        "98-System/02-embed/03-table/workspace-archived-idea-table.md",
         "98-System/02-embed/03-table/workspace-idea-table.md",
         "98-System/02-embed/03-table/workspace-table.md"
       ]

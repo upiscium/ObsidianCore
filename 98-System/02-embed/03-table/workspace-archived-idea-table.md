@@ -1,0 +1,7 @@
+```dvjs
+await dv.view("98-System/04-view/ideas/idea_table", {
+  mode: "archived",
+  workspace: dv.current().file.path,
+  emptyMessage: "このWorkspaceのArchived Ideaはありません。"
+});
+```
