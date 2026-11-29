@@ -58,6 +58,12 @@
     return normalizeWorkspaceLifecycle(value) === "archived";
   }
 
+  // Task assignment accepts inactive Workspace, but not archived or unknown lifecycle.
+  // Operational visibility remains separate (active only in primary Task views).
+  function isWorkspaceTaskAssignableLifecycle(value) {
+    return isWorkspaceVisibleLifecycle(value);
+  }
+
   function normalizeProjectStatus(value) {
     return normalizeFromSet(value, PROJECT_STATUSES);
   }
@@ -89,6 +95,11 @@
 
   function isProjectArchivedStatus(value) {
     return normalizeProjectStatus(value) === "done";
+  }
+
+  // Task assignment excludes both archived (done) and hidden (cancelled) Projects.
+  function isProjectTaskAssignableStatus(value) {
+    return isProjectListStatus(value);
   }
 
   function isProjectHiddenStatus(value) {
@@ -131,6 +142,7 @@
     isWorkspaceActiveLifecycle,
     isWorkspaceVisibleLifecycle,
     isWorkspaceArchivedLifecycle,
+    isWorkspaceTaskAssignableLifecycle,
     normalizeProjectStatus,
     projectStatusLabel,
     projectStatusOrder,
@@ -138,6 +150,7 @@
     isProjectListStatus,
     isProjectAttentionStatus,
     isProjectArchivedStatus,
+    isProjectTaskAssignableStatus,
     isProjectHiddenStatus,
     isProjectVisibleInWorkspace,
     normalizePriority,
