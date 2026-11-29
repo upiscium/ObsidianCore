@@ -23,6 +23,12 @@ as read-only text. Viewing it does not run a writer or repair existing notes.
 - A finished Project or inactive Workspace does not erase history: a coherent
   adopted record can still be revoked or archived. New Adopt (including a
   reattempt through its chooser) retains the current active eligibility rules.
+- A related or adopted Project that was deleted, renamed or became ambiguous does not
+  trap an Idea: revoke and archive treat such an unresolvable reference as no dependency
+  (revoke clears the adoption pair, archive keeps it as it was). A reference that still
+  resolves but belongs to another Workspace is refused, and Adopt refuses every
+  unresolved reference. The write boundary re-checks that an unresolved reference is
+  still unresolved.
 
 The three `00-command` files call `01-script/transition_idea.js` with an explicit
 action. Desktop uses the registered Templater user function; Mobile, or desktop

@@ -448,3 +448,21 @@ test("active archive preserves optional empty adoption fields and has no adoptio
   assert.equal(h.fm(h.ideaFile).adopted_project, null); assert.equal(h.fm(h.ideaFile).adopted_at, "");
   assert.equal(h.writes, 1);
 });
+
+test("revoke and archive are not trapped by a deleted or ambiguous adopted/related Project; adopt still refuses unresolved references", async () => {
+  const adopted = { status: "adopted", adopted_project: "[[10-Project/Gone]]", adopted_at: "2024-02-29", project: "[[10-Project/AlsoGone]]" };
+  // Revoke: the adopted Project no longer exists. The adoption pair is cleared; `project` and the body stay.
+  let h = harness({ idea: adopted, projects: [] });
+  assert.equal((await h.transition(h.tp, "revoke")).status, "revoked"); assert.equal(h.writes, 1);
+  const after = h.fm(h.ideaFile);
+  assert.equal(after.status, "active"); assert.equal(after.adopted_project, undefined); assert.equal(after.adopted_at, undefined);
+  assert.equal(after.project, "[[10-Project/AlsoGone]]"); assert.equal(after.custom, "keep");
+  assert.match(h.ideaFile.raw, /Idea body/);
+  // Archive: the adoption history is kept exactly as it was, even if its target is gone.
+  h = harness({ idea: adopted, projects: [] });
+  assert.equal((await h.transition(h.tp, "archive")).status, "archived"); assert.equal(h.writes, 1);
+  assert.equal(h.fm(h.ideaFile).adopted_project, "[[10-Project/Gone]]"); assert.equal(h.fm(h.ideaFile).adopted_at, "2024-02-29");
+  // Adopt keeps the strict rule: an Idea whose existing adopted Project cannot be resolved is refused, nothing is written.
+  h = harness({ idea: adopted, projects: [{}] }); const original = h.ideaFile.raw;
+  assert.equal((await h.transition(h.tp, "adopt")).status, "refused"); assertNoWrite(h, original);
+});

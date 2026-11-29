@@ -99,17 +99,24 @@ module.exports = async function transitionIdea(tp, action) {
 
     // Synchronous optimistic boundary: no awaits and no assignments until all
     // checks succeed. Obsidian offers no cross-file / cross-device transaction.
+    // A reference that did not resolve (tolerated for revoke/archive) must still not resolve;
+    // one that resolved must resolve to the same file.
+    const stillSame = (value, expected) => {
+      let file = null;
+      try { file = resolve(value, "10-Project"); } catch (error) { if (!(error instanceof Refusal)) throw error; }
+      if (file !== (expected ?? null)) retry();
+    };
     const checkBoundary = fm => {
       if (appRef.workspace?.getActiveFile?.() !== source || source.path !== sourcePath ||
           !validFile(source, "05-Idea") || projection(fm, ideaKeys) !== initialState) retry();
       validateIdea(fm);
       for (const dependency of dependencies) assertCurrent(dependency);
       if (resolve(fm.workspace, "03-Workspace") !== finalContext.workspace.file) retry();
-      if (I.hasAdoptionValue(fm.project) && resolve(fm.project, "10-Project") !== finalContext.related?.file) retry();
+      if (I.hasAdoptionValue(fm.project)) stillSame(fm.project, finalContext.related?.file);
       for (const project of [finalContext.related, finalContext.adopted, target].filter(Boolean)) {
         if (resolve(project.fm.workspace, "03-Workspace") !== finalContext.workspace.file) retry();
       }
-      if (finalContext.adopted && resolve(fm.adopted_project, "10-Project") !== finalContext.adopted.file) retry();
+      if (I.adoptionState(fm) === "complete") stillSame(fm.adopted_project, finalContext.adopted?.file);
       if (target) validateProject(target, finalContext.workspace, false);
     };
     if (idempotent) {
@@ -150,15 +157,29 @@ module.exports = async function transitionIdea(tp, action) {
       const dependencies = [workspace];
       let related = null;
       let adopted = null;
+      // Revoke and archive only clear or keep the Idea's own fields. A related or adopted
+      // Project that was deleted, renamed or became ambiguous must not trap an Idea in
+      // "adopted" (history = true): such a reference is simply not a dependency. Adopt
+      // (history = false) still refuses every unresolved reference.
+      const reference = async value => {
+        let file;
+        try {
+          file = resolve(value, "10-Project");
+        } catch (error) {
+          if (history && error instanceof Refusal) return null;  // unresolvable: not a dependency
+          throw error;
+        }
+        const snapshot = await readSnapshot(file, projectKeys);
+        validateProject(snapshot, workspace, true);  // a resolvable foreign-Workspace link is still refused
+        return snapshot;
+      };
       if (I.hasAdoptionValue(fm.project)) {
-        related = await readSnapshot(resolve(fm.project, "10-Project"), projectKeys);
-        validateProject(related, workspace, true);
-        dependencies.push(related);
+        related = await reference(fm.project);
+        if (related) dependencies.push(related);
       }
       if (I.adoptionState(fm) === "complete") {
-        adopted = await readSnapshot(resolve(fm.adopted_project, "10-Project"), projectKeys);
-        validateProject(adopted, workspace, true);
-        dependencies.push(adopted);
+        adopted = await reference(fm.adopted_project);
+        if (adopted) dependencies.push(adopted);
       }
       return { workspace, related, adopted, dependencies };
     }
