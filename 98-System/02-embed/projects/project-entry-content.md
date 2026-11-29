@@ -15,8 +15,13 @@
 ```meta-bind-embed
 [[idea-buttons]]
 ```
+## 関連するActive Idea
 ```meta-bind-embed
 [[project-idea-table]]
+```
+## このProjectへ採用されたIdea
+```meta-bind-embed
+[[project-adopted-idea-table]]
 ```
 # Tasks
 ```meta-bind-embed
