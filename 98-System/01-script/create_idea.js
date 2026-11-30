@@ -32,6 +32,8 @@ module.exports = async function createIdea(tp) {
     `workspace: ${yamlString(workspaceLink)}`,
     `project: ${projectLink ? yamlString(projectLink) : ""}`,
     "status: active",
+    "adopted_project:",
+    "adopted_at:",
     "aliases: []",
     "tags: []",
     "---",
@@ -53,11 +55,17 @@ module.exports = async function createIdea(tp) {
 };
 
 async function chooseContext(tp, ER, E) {
-  const workspaces = ER.findEntityNotes(app, {
-    folder: "03-Workspace",
-    types: ["workspace"],
-    isEligible: entity => E.isWorkspaceActiveLifecycle(entity.lifecycle)
-  });
+  const workspaces = activeWorkspaces(ER, E);
+  const entry = resolveEntryContext(ER, E, workspaces);
+  if (entry.kind === "refused") {
+    new Notice(entry.message);
+    return null;
+  }
+  if (entry.kind === "project") return { workspace: entry.workspace, project: entry.project };
+  if (entry.kind === "workspace") {
+    const project = await chooseProject(tp, ER, E, entry.workspace);
+    return project === undefined ? null : { workspace: entry.workspace, project };
+  }
 
   if (workspaces.length === 0) {
     new Notice("Active Workspaceがありません。Ideaを作成できません。");
@@ -72,13 +80,62 @@ async function chooseContext(tp, ER, E) {
   );
   if (!workspace) return null;
 
+  const project = await chooseProject(tp, ER, E, workspace);
+  return project === undefined ? null : { workspace, project };
+}
+
+function activeWorkspaces(ER, E) {
+  return ER.findEntityNotes(app, {
+    folder: "03-Workspace",
+    types: ["workspace"],
+    isEligible: entity => E.isWorkspaceActiveLifecycle(entity.lifecycle)
+  });
+}
+
+// Workspace / Project Entryから呼ばれた場合だけ、そのEntryを文脈にする。
+// それ以外（Dashboard, Idea HUB, 無関係なノート）は従来どおり選択に進む。
+// Entryと分かるのに不正（archived等）なら、別の文脈にすり替えず拒否する。
+function resolveEntryContext(ER, E, workspaces) {
+  const active = app.workspace?.getActiveFile?.();
+  if (!active || active.extension !== "md") return { kind: "global" };
+  const fm = app.metadataCache?.getFileCache?.(active)?.frontmatter ?? {};
+
+  if (active.path.startsWith("03-Workspace/") && fm.type === "workspace") {
+    const workspace = workspaces.find(entity => entity.file.path === active.path);
+    if (!workspace) {
+      return { kind: "refused", message: "このWorkspaceはActiveではないため、Ideaを作成できません。" };
+    }
+    return { kind: "workspace", workspace };
+  }
+
+  if (active.path.startsWith("10-Project/") && fm.type === "project") {
+    const project = ER.findEntityNotes(app, {
+      folder: "10-Project",
+      types: ["project"],
+      isEligible: entity => E.isProjectActiveStatus(entity.status)
+    }).find(entity => entity.file.path === active.path);
+    if (!project) {
+      return { kind: "refused", message: "このProjectはplanning / runningではないため、Ideaを作成できません。" };
+    }
+    const owners = workspaces.filter(entity => ER.entityMatchesReference(project.workspace, entity));
+    if (owners.length !== 1) {
+      return { kind: "refused", message: "ProjectのWorkspaceを一意に確認できないため、Ideaを作成できません。" };
+    }
+    return { kind: "project", workspace: owners[0], project };
+  }
+
+  return { kind: "global" };
+}
+
+// null = Projectを設定しない, undefined = キャンセル。
+async function chooseProject(tp, ER, E, workspace) {
   const projects = ER.findEntityNotes(app, {
     folder: "10-Project",
     types: ["project"],
     isEligible: entity => E.isProjectActiveStatus(entity.status)
   }).filter(project => ER.entityMatchesReference(project.workspace, workspace));
 
-  if (projects.length === 0) return { workspace, project: null };
+  if (projects.length === 0) return null;
 
   const none = { kind: "none" };
   const project = await tp.system.suggester(
@@ -87,8 +144,8 @@ async function chooseContext(tp, ER, E) {
     false,
     "Projectを選択"
   );
-  if (!project) return null;
-  return { workspace, project: project.kind === "none" ? null : project };
+  if (!project) return undefined;
+  return project.kind === "none" ? null : project;
 }
 
 async function loadEntityUtils() {

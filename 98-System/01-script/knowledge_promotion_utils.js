@@ -44,6 +44,9 @@
     delete next.lifecycle;
     delete next.project;
     delete next.workspace;
+    // Idea固有の採用情報はKnowledgeのschemaに持ち込まない（#235）。
+    delete next.adopted_project;
+    delete next.adopted_at;
     delete next.created;
     delete next.title;
 

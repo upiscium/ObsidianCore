@@ -90,6 +90,7 @@ test("the Idea is a valid idea note with the proposal provenance", () => {
   assert.match(text, /^workspace: "\[\[03-Workspace\/W\|W\]\]"$/m);
   assert.match(text, /^project: $/m);
   assert.match(text, /^status: active$/m);
+  assert.match(text, /^adopted_project:$\n^adopted_at:$/m);
   assert.match(text, /^origin: ai-proposal$/m);
   assert.match(text, new RegExp(`^ai_proposal_source_sha256: ${SOURCE}$`, "m"));
   assert.match(text, new RegExp(`^ai_proposal_generation_sha256: ${GENERATION}$`, "m"));
@@ -284,6 +285,18 @@ test("an Idea from the same proposal already existing blocks a duplicate and nev
   });
   assert.equal((await mismatch.run()).reason, "provenance-mismatch");
   assert.deepEqual(mismatch.mutations, []);
+});
+
+test("rerunning Keep as Idea for an already adopted Idea changes nothing and never resets its adoption", async () => {
+  const adopted = { type: "idea", status: "adopted", adopted_project: "[[10-Project/P|P]]", adopted_at: "2026-11-01",
+    ai_proposal_source_sha256: SOURCE, ai_proposal_generation_sha256: GENERATION };
+  const env = makeEnv({ extra: [{ path: "05-Idea/採用済み.md", fm: adopted }] });
+  const result = await env.run();
+  assert.deepEqual(result, { status: "rejected", reason: "idea-already-exists", ideaPath: "05-Idea/採用済み.md" });
+  assert.deepEqual(env.mutations, []);
+  assert.deepEqual(env.asked, []);
+  assert.equal(adopted.status, "adopted");
+  assert.equal(adopted.adopted_project, "[[10-Project/P|P]]");
 });
 
 test("a failure after the move rolls the note back to its original path and bytes", async () => {
