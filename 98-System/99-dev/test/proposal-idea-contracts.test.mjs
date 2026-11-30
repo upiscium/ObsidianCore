@@ -90,6 +90,7 @@ test("the Idea is a valid idea note with the proposal provenance", () => {
   assert.match(text, /^workspace: "\[\[03-Workspace\/W\|W\]\]"$/m);
   assert.match(text, /^project: $/m);
   assert.match(text, /^status: active$/m);
+  assert.match(text, /^adopted_project:$\n^adopted_at:$/m);
   assert.match(text, /^origin: ai-proposal$/m);
   assert.match(text, new RegExp(`^ai_proposal_source_sha256: ${SOURCE}$`, "m"));
   assert.match(text, new RegExp(`^ai_proposal_generation_sha256: ${GENERATION}$`, "m"));

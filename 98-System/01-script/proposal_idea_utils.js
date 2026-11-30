@@ -114,6 +114,8 @@
       `workspace: ${yamlString(safeWorkspace)}`,
       `project: ${project ? yamlString(project) : ""}`,
       "status: active",
+      "adopted_project:",
+      "adopted_at:",
       "aliases: []",
       "tags: []",
       "origin: ai-proposal",
