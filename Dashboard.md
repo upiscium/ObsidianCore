@@ -29,3 +29,23 @@
 ```meta-bind-embed
 [[98-System/02-embed/dashboard/system|dashboard-system]]
 ```
+
+## Primary
+```core-tasks
+mode: primary
+```
+
+## Inbox
+```core-tasks
+mode: inbox
+```
+
+## Backlog
+```core-tasks
+mode: backlog
+```
+
+## Completed
+```core-tasks
+mode: completed
+```
