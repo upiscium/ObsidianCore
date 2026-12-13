@@ -314,17 +314,15 @@ test("Daily, Monthly, and Dashboard expose the work tracker", () => {
   assert.match(manageCommand, /Platform\?\.isMobile/);
 });
 
-test("stable Work embeds delegate to the organized Work views", () => {
-  const delegates = new Map([
-    ["98-System/02-embed/04-viz/daily-work.md", "98-System/04-view/work/daily_work"],
-    ["98-System/02-embed/04-viz/work-visualiser.md", "98-System/04-view/work/monthly_work"],
-    ["98-System/02-embed/04-viz/work-summary.md", "98-System/04-view/work/work_summary"],
+test("stable Work embeds draw the Ledger plugin's code blocks", () => {
+  const blocks = new Map([
+    ["98-System/02-embed/04-viz/daily-work.md", "ledger-work-daily"],
+    ["98-System/02-embed/04-viz/work-visualiser.md", "ledger-work-monthly"],
+    ["98-System/02-embed/04-viz/work-summary.md", "ledger-work-summary"],
   ]);
 
-  for (const [embed, view] of delegates) {
-    const source = read(embed);
-    assert.match(source, new RegExp(`await dv\\.view\\("${view.replaceAll("/", "\\/")}"\\)`));
-    compileDvjs(embed);
+  for (const [embed, block] of blocks) {
+    assert.equal(read(embed), `\`\`\`${block}\n\`\`\`\n`);
   }
 });
 

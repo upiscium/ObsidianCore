@@ -28,23 +28,25 @@ function compileView(relativePath) {
   ));
 }
 
-test("stable Finance embeds delegate to organized Finance views", () => {
-  const delegates = new Map([
-    ["98-System/02-embed/04-viz/budget-visualiser.md", "98-System/04-view/finance/budget_visualiser"],
-    ["98-System/02-embed/04-viz/daily-budget.md", "98-System/04-view/finance/daily_budget"],
-    ["98-System/02-embed/04-viz/per-day-budget.md", "98-System/04-view/finance/per_day_budget"],
-    ["98-System/02-embed/04-viz/categorized-expense-visualiser.md", "98-System/04-view/finance/categorized_expense_visualiser"],
-    ["98-System/02-embed/04-viz/categorized-income-visualiser.md", "98-System/04-view/finance/categorized_income_visualiser"],
-    ["98-System/02-embed/03-table/subscription-table.md", "98-System/04-view/finance/subscription_table"],
+test("Finance embeds draw the Ledger plugin's code blocks (Subscription stays on its Dataview view)", () => {
+  const blocks = new Map([
+    ["98-System/02-embed/04-viz/budget-visualiser.md", "ledger-summary"],
+    ["98-System/02-embed/04-viz/daily-budget.md", "ledger-daily"],
+    ["98-System/02-embed/04-viz/per-day-budget.md", "ledger-per-day"],
+    ["98-System/02-embed/04-viz/categorized-expense-visualiser.md", "ledger-categories"],
+    ["98-System/02-embed/04-viz/categorized-income-visualiser.md", "ledger-income-categories"],
+    ["98-System/02-embed/dashboard/finance-summary.md", "ledger-dashboard"],
   ]);
-
-  for (const [embed, view] of delegates) {
-    assert.equal(
-      read(embed),
-      `\`\`\`dvjs\nawait dv.view("${view}");\n\`\`\`\n`,
-    );
-    compileDvjs(embed);
+  for (const [embed, block] of blocks) {
+    assert.equal(read(embed), `\`\`\`${block}\n\`\`\`\n`);
   }
+
+  const subscription = "98-System/02-embed/03-table/subscription-table.md";
+  assert.equal(
+    read(subscription),
+    `\`\`\`dvjs\nawait dv.view("98-System/04-view/finance/subscription_table");\n\`\`\`\n`,
+  );
+  compileDvjs(subscription);
 });
 
 test("organized Finance views compile and external views use dv.container", () => {
