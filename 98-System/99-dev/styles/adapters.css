@@ -102,6 +102,9 @@
   font-variant-numeric: tabular-nums;
 }
 .work-time-total { color: var(--oc-accent); }
+/* The Work summary grid holds the two cards; the Workplace heading and table take the full width below them. */
+.work-time-dashboard > :not(p) { grid-column: 1 / -1; }
+.work-time-dashboard > .work-time-table { width: 100%; }
 .household-summary-card, .household-section, .household-stacked-section {
   border-radius: var(--oc-radius-card);
   box-shadow: none;
