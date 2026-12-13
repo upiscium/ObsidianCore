@@ -1,7 +1,5 @@
-```dvjs
-await dv.view("98-System/04-view/ideas/idea_table", {
-  mode: "active",
-  workspace: dv.current().file.path,
-  emptyMessage: "このWorkspaceのActive Ideaはありません。"
-});
+```core-ideas
+mode: active
+workspace: current
+emptyMessage: このWorkspaceのActive Ideaはありません。
 ```

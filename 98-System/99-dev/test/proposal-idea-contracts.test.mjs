@@ -432,10 +432,10 @@ test("the proposal note shows only the three buttons and the new commands are re
 
 test("AI HUB is only the proposal list; the Dashboard shows the count as a stat card", () => {
   const hub = read("98-System/02-embed/hub/ai-hub.md");
-  assert.match(hub, /^# AI HUB\n## 提案（承認待ち）\n```dvjs\nawait dv\.view\("98-System\/04-view\/ai\/proposal_table"/);
+  assert.match(hub, /^# AI HUB\n## 提案（承認待ち）\n```core-proposals\n/);
   assert.doesNotMatch(hub, /旧AIパイプライン|ai_stage_table|ai_dashboard_summary/);
   const dashboard = read("98-System/02-embed/dashboard/ai.md");
-  assert.match(dashboard, /proposal_table", \{ mode: "summary" \}/);
+  assert.match(dashboard, /```core-proposals\nmode: summary\n```/);
   assert.doesNotMatch(dashboard, /ai_dashboard_summary/);
   const view = read("98-System/04-view/ai/proposal_table.js");
   assert.match(view, /String\(page\?\.type \?\? ""\)\.trim\(\) === "knowledge-proposal"/);

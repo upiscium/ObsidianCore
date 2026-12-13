@@ -96,8 +96,9 @@ test("stable Subscription Dataview embed executes and renders mixed JPY/USD rows
     },
   };
 
-  // Execute the public markdown entrypoint, not just its internal JS view.
-  await new AsyncFunction("dv", dvjsSource(read(tableEmbed)))(dv);
+  // The public embed is drawn by the views plugin; the Dataview view stays until retirement, so run it directly.
+  assert.equal(read(tableEmbed), "```core-subscriptions\n```\n");
+  await dv.view("98-System/04-view/finance/subscription_table");
 
   assert.equal(invocationCount, 1);
   assert.equal(rendered.length, 1);

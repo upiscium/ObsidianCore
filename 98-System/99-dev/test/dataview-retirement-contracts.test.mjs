@@ -16,6 +16,14 @@ const migrations = new Map([
   ["98-System/04-view/workspace_table", "98-System/04-view/projects/workspace_table"],
 ]);
 
+const pluginDrawn = new Set([
+  "98-System/04-view/projects/high_priority_project_table",
+  "98-System/04-view/projects/note_table",
+  "98-System/04-view/projects/project_github_status",
+  "98-System/04-view/projects/project_table",
+  "98-System/04-view/projects/workspace_table",
+]);
+
 function markdownFiles(directory) {
   const absolute = path.join(root, directory);
   const out = [];
@@ -39,6 +47,8 @@ test("public embed runtime no longer calls legacy exact Dataview paths", () => {
       `${oldPath} must have no runtime callers under 02-embed`,
     );
 
+    // Embeds drawn by the views plugin (core-* code blocks) no longer call the Dataview view.
+    if (pluginDrawn.has(organizedPath)) continue;
     const newCallers = sources.filter(([, source]) => source.includes(organizedPath));
     assert.ok(newCallers.length > 0, `${organizedPath} must have at least one public runtime caller`);
   }
