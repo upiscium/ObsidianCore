@@ -28,7 +28,7 @@ function compileView(relativePath) {
   ));
 }
 
-test("Finance embeds draw the Ledger plugin's code blocks (Subscription stays on its Dataview view)", () => {
+test("Finance embeds draw the plugins' code blocks (and the Subscription table the views plugin's)", () => {
   const blocks = new Map([
     ["98-System/02-embed/04-viz/budget-visualiser.md", "ledger-summary"],
     ["98-System/02-embed/04-viz/daily-budget.md", "ledger-daily"],
@@ -36,17 +36,12 @@ test("Finance embeds draw the Ledger plugin's code blocks (Subscription stays on
     ["98-System/02-embed/04-viz/categorized-expense-visualiser.md", "ledger-categories"],
     ["98-System/02-embed/04-viz/categorized-income-visualiser.md", "ledger-income-categories"],
     ["98-System/02-embed/dashboard/finance-summary.md", "ledger-dashboard"],
+    ["98-System/02-embed/03-table/subscription-table.md", "core-subscriptions"],
   ]);
   for (const [embed, block] of blocks) {
     assert.equal(read(embed), `\`\`\`${block}\n\`\`\`\n`);
   }
 
-  const subscription = "98-System/02-embed/03-table/subscription-table.md";
-  assert.equal(
-    read(subscription),
-    `\`\`\`dvjs\nawait dv.view("98-System/04-view/finance/subscription_table");\n\`\`\`\n`,
-  );
-  compileDvjs(subscription);
 });
 
 test("organized Finance views compile and external views use dv.container", () => {

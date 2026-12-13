@@ -16,7 +16,7 @@ test("Project Entry wires the GitHub Status Dataview embed", () => {
   const embed = read(embedPath);
 
   assert.match(entry, /\[\[project-github-status\]\]/);
-  assert.match(embed, /dv\.view\("98-System\/04-view\/projects\/project_github_status"\)/);
+  assert.equal(embed, "```core-github-status\n```\n");   // drawn by the views plugin
 });
 
 

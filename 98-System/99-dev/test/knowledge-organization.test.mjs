@@ -19,10 +19,10 @@ test("stable knowledge-meta basename delegates to organized Knowledge metadata c
   assert.match(content, /\[\[knowledge-source-dropdown\]\]/);
 });
 
-test("stable updated-knowledge-table delegates to organized Knowledge view", () => {
+test("stable updated-knowledge-table is drawn by the views plugin", () => {
   assert.equal(
     read("98-System/02-embed/03-table/updated-knowledge-table.md"),
-    "~~~dvjs\nawait dv.view(\"98-System/04-view/knowledge/recent_knowledge_table\");\n~~~\n".replaceAll("~~~", "```"),
+    "```core-recent-knowledge\n```\n",
   );
 });
 

@@ -1,6 +1,4 @@
-```dvjs
-await dv.view("98-System/04-view/ideas/idea_table", {
-  mode: "archived",
-  emptyMessage: "Archived Ideaはありません。"
-});
+```core-ideas
+mode: archived
+emptyMessage: Archived Ideaはありません。
 ```

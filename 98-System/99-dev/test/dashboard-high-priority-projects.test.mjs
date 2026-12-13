@@ -18,7 +18,7 @@ test("Dashboard no longer exposes High Priority Projects", () => {
 
 test("Reusable High Priority Project embed remains available outside Dashboard", () => {
   assert.equal(fs.existsSync(path.join(root, embedPath)), true);
-  assert.match(read(embedPath), /await dv\.view\("98-System\/04-view\/projects\/high_priority_project_table"\)/);
+  assert.equal(read(embedPath), "```core-high-priority-projects\n```\n");   // drawn by the views plugin; the Dataview view stays until retirement
 });
 
 test("High Priority Project view keeps canonical Project semantics and active Workspace", () => {

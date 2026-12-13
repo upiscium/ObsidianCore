@@ -108,7 +108,7 @@ test("Knowledge HUB owns canonical visible Knowledge inventory plus recent view"
 test("AI HUB lists only the pending AI proposals and the old pipeline is retired", () => {
   const source = read(hubs.ai);
   assert.match(source, /^# AI HUB$/m);
-  assert.match(source, /proposal_table/);
+  assert.match(source, /core-proposals/);
   assert.doesNotMatch(source, /ai_stage_table|ai_dashboard_summary|mode: "(review|processing|delivery|completed|failed)"/);
   assert.doesNotMatch(source, /BUTTON\[/);
 
