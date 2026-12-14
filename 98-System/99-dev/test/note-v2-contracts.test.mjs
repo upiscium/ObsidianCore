@@ -48,15 +48,6 @@ test("Project and Workspace Note templates use canonical Note v2 defaults", () =
   assert.match(workspace, /^workspace:/m);
 });
 
-test("Note table filters by lifecycle and renders category instead of work status/priority", () => {
-  const table = read("98-System/04-view/projects/note_table.js");
-  assert.match(table, /U\.isActiveLifecycle\(p\.lifecycle\)/);
-  assert.match(table, /U\.isArchivedLifecycle\(p\.lifecycle\)/);
-  assert.match(table, /U\.categoryLabel\(p\.category\)/);
-  assert.match(table, /\["ノート名", "カテゴリ", "最終更新日"\]/);
-  assert.doesNotMatch(table, /p\.status|p\.priority|statusLabel|priorityLabel/);
-});
-
 test("Knowledge promotion drops Note lifecycle while preserving aliases and tags", () => {
   const promoted = P.promotedFrontmatter({
     type: "project-note",

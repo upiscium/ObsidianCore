@@ -9,7 +9,7 @@ remain in their existing numbered data folders. This map is not a migration.
 | `01-script/` | Templater/QuickAdd scripts and utility implementations | Preserve registered function names; split internals gradually |
 | `02-embed/` | Metadata controls, buttons, sections, table wrappers | Preserve public embeds such as knowledge-meta |
 | `03-template/` | Initial note content and startup templates | Do not silently change note schema or plugin registrations |
-| `04-view/` | Dataview rendering and some mixed logic | Move logic to feature libraries only behind stable entrypoints |
+| `04-view/` | The two remaining Dataview views (`tasks/recurring_tasks`, `task_dependencies`); every list / table / chart is drawn by the plugins ([legacy view retirement](99-dev/design/legacy-view-retirement.md)) | Do not add Dataview views; use the plugins' code blocks |
 | `90-config/` | Portable configuration payloads that must travel through ordinary Vault sync | Do not place credentials or device-local plugin state here |
 | `99-dev/` | Setup contract, validation, tests and design | Run tools from public Core checkout, not the Live Vault |
 | `.obsidian/snippets/` (Vault root) | Live/config mirror of the generated Core CSS bundle | Keep byte-identical with the normal-sync distribution copy |

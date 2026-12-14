@@ -10,9 +10,6 @@ const root = process.cwd();
 const addWork = require(path.join(root, "98-System/01-script/add_work.js"));
 const manageWorkplaces = require(path.join(root, "98-System/01-script/manage_workplaces.js"));
 const registry = require(path.join(root, "98-System/05-lib/work/workplace_registry.js"));
-const sharedViewUtils = new Function(`"use strict"; return (${fs.readFileSync(path.join(root, "98-System/05-lib/shared/view_utils.js"), "utf8")});`)();
-const workFactory = new Function(`"use strict"; return (${fs.readFileSync(path.join(root, "98-System/05-lib/work/work_time_utils.js"), "utf8")});`)();
-const workUtils = workFactory(sharedViewUtils);
 
 function read(relativePath) {
   return fs.readFileSync(path.join(root, relativePath), "utf8");
@@ -134,17 +131,6 @@ test("work duration display is derived from stored minutes", () => {
   assert.equal(addWork.formatWorkDuration(30), "30m");
 });
 
-test("shared Work library normalizes Workplace and duration without fixed names", () => {
-  assert.equal(workUtils.monthlyFolder, "01-MonthlyNote");
-  assert.equal(workUtils.normalizeWorkplace(" composition "), "composition");
-  assert.equal(workUtils.normalizeWorkplace("研究所"), "研究所");
-  assert.equal(workUtils.normalizeWorkplace("  "), "未指定");
-  assert.equal(workUtils.normalizeWorkplace(null), "未指定");
-  assert.equal(workUtils.normalizeMinutes("450"), 450);
-  assert.equal(workUtils.normalizeMinutes(0), null);
-  assert.equal(workUtils.formatDuration(450), "7h 30m");
-});
-
 function multipleWorkplaceRecords() {
   return [
     { date: "2026-09-14", workplace: "composition", work_min: 450 },
@@ -158,38 +144,6 @@ function multipleWorkplaceRecords() {
     { date: "2026-09-14", workplace: "lab", work_min: "invalid" }
   ];
 }
-
-test("shared Work library includes every Workplace and counts dates only once", () => {
-  const items = multipleWorkplaceRecords();
-
-  assert.deepEqual(workUtils.recordsForDate(items, "2026-09-14"), {
-    total: 570,
-    records: 3
-  });
-  assert.deepEqual(workUtils.rowsForMonth(items, "2026-09"), [
-    { date: "2026-09-14", minutes: 570 },
-    { date: "2026-09-15", minutes: 195 }
-  ]);
-  assert.equal(workUtils.totalMinutes(workUtils.rowsForMonth(items, "2026-09")), 765);
-  assert.deepEqual(workUtils.workplaceTotalsForMonth(items, "2026-09"), [
-    { workplace: "composition", minutes: 540, days: 2 },
-    { workplace: "lab", minutes: 210, days: 2 },
-    { workplace: "未指定", minutes: 15, days: 1 }
-  ]);
-  assert.deepEqual(
-    workUtils.rowsByWorkplaceForMonth(items, "2026-09").sort(
-      (a, b) => a.date.localeCompare(b.date) || a.workplace.localeCompare(b.workplace)
-    ),
-    [
-      { date: "2026-09-14", workplace: "composition", minutes: 480 },
-      { date: "2026-09-14", workplace: "lab", minutes: 90 },
-      { date: "2026-09-15", workplace: "composition", minutes: 60 },
-      { date: "2026-09-15", workplace: "lab", minutes: 120 },
-      { date: "2026-09-15", workplace: "未指定", minutes: 15 }
-    ].sort((a, b) => a.date.localeCompare(b.date) || a.workplace.localeCompare(b.workplace))
-  );
-  assert.deepEqual(workUtils.rowsForMonth(items, "2026-10"), []);
-});
 
 test("work record writes the chosen Workplace using the established schema", () => {
   assert.equal(
@@ -326,28 +280,6 @@ test("stable Work embeds draw the Ledger plugin's code blocks", () => {
   }
 });
 
-test("shared Work summary targets the Monthly Note month when embedded there", () => {
-  const summary = read("98-System/04-view/work/work_summary.js");
-  const monthly = read("98-System/04-view/work/monthly_work.js");
-
-  assert.match(summary, /isMonthlyNote = \/\^\\d\{4\}-\\d\{2\}\$\//);
-  assert.match(summary, /const page = isMonthlyNote[\s\S]*?\? current[\s\S]*?: dv\.page/);
-  assert.doesNotMatch(monthly, /work-time-summary/);
-});
-
-test("organized Work views compile and load the shared Work library", () => {
-  for (const view of [
-    "98-System/04-view/work/daily_work.js",
-    "98-System/04-view/work/monthly_work.js",
-    "98-System/04-view/work/work_summary.js",
-  ]) {
-    const source = read(view);
-    assert.match(source, /98-System\/05-lib\/shared\/view_utils\.js/);
-    assert.match(source, /98-System\/05-lib\/work\/work_time_utils\.js/);
-    compileView(view);
-  }
-});
-
 test("work-time CSS is delivered by the enabled Core bundle", () => {
   const convergence = fs.existsSync(path.join(root, ACTIVATION_CONVERGENCE_MARKER));
   const appearance = JSON.parse(read(".obsidian/appearance.json"));
@@ -438,62 +370,6 @@ async function renderWorkView(relativePath, currentPage, monthlyPage) {
   await render(mockDataview, makeMoment());
   return rootElement;
 }
-
-test("Dashboard shows the all-Workplace total, while Monthly Note shows each Workplace", async () => {
-  const monthlyPage = { file: { name: "2026-09", lists: multipleWorkplaceRecords() } };
-  const summaryView = "98-System/04-view/work/work_summary.js";
-  const monthlyView = "98-System/04-view/work/monthly_work.js";
-
-  const dashboard = await renderWorkView(summaryView, { file: { name: "Dashboard" } }, monthlyPage);
-  const dashboardText = readText(dashboard);
-  assert.ok(dashboardText.includes("今月の勤務日数: 2日"));
-  assert.ok(dashboardText.includes("今月の合計勤務時間: 12h 45m"));
-  assert.equal(findElements(dashboard, "table").length, 0);
-
-  const monthly = await renderWorkView(summaryView, monthlyPage, null);
-  const monthlyText = readText(monthly);
-  assert.ok(monthlyText.includes("勤務日数: 2日"));
-  assert.ok(monthlyText.includes("合計勤務時間: 12h 45m"));
-  assert.ok(monthlyText.includes("勤務先別の勤務時間"));
-
-  const summaryTable = findElements(monthly, "tbody")[0];
-  assert.deepEqual(summaryTable.children.map(row => row.children.map(cell => cell.text)), [
-    ["composition", "2日", "9h"],
-    ["lab", "2日", "3h 30m"],
-    ["未指定", "1日", "15m"]
-  ]);
-
-  const detail = await renderWorkView(monthlyView, monthlyPage, null);
-  const headers = findElements(detail, "th").map(cell => cell.text);
-  assert.deepEqual(headers, ["勤務日", "勤務先", "勤務時間"]);
-  const detailRows = findElements(detail, "tbody")[0].children;
-  assert.equal(detailRows.length, 5);
-  assert.deepEqual(detailRows[0].children.map(cell => cell.text), [
-    "2026-09-14", "composition", "8h"
-  ]);
-});
-
-test("Work summary reports a missing Monthly Note without crashing", async () => {
-  const dashboard = await renderWorkView(
-    "98-System/04-view/work/work_summary.js",
-    { file: { name: "Dashboard" } },
-    null
-  );
-  assert.ok(readText(dashboard).some(text => text.includes("Monthly Noteが見つかりません")));
-  assert.equal(findElements(dashboard, "table").length, 0);
-});
-
-test("Daily Note sums records across Workplaces on the selected day", async () => {
-  const monthlyPage = { file: { name: "2026-09", lists: multipleWorkplaceRecords() } };
-  const daily = await renderWorkView(
-    "98-System/04-view/work/daily_work.js",
-    { file: { name: "2026-09-14" } },
-    monthlyPage
-  );
-  const text = readText(daily);
-  assert.ok(text.includes("勤務時間: 9h 30m"));
-  assert.ok(text.includes("3件の記録を合算しています．"));
-});
 
 test("Workplace registry persists user settings outside managed Core and rejects duplicates", async () => {
   const env = makeWorkApp();

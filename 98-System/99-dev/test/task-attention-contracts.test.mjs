@@ -37,18 +37,6 @@ test("Task Attention detects running Projects without actionable Tasks", () => {
   ], matches, actionable), false);
 });
 
-test("Task Attention view is compact and excludes Weekly Review inventory buckets", () => {
-  const source = read("98-System/04-view/tasks/task_attention.js");
-  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  assert.doesNotThrow(() => new AsyncFunction("dv", "input", "app", "document", "Notice", source));
-
-  assert.match(source, /A\.isBlockedTask/);
-  assert.match(source, /A\.isStaleDoingTask/);
-  assert.match(source, /A\.isRunningProjectWithoutAction/);
-  assert.match(source, /dv\.table\(\["Type", "Item", "Due", "Reason"\]/);
-  assert.doesNotMatch(source, /oldBacklog|entityReviewBucket|stateDecision|Backlog登録/);
-});
-
 test("Task HUB exposes Attention and Weekly Review stays retired", () => {
   const hub = read("98-System/02-embed/hub/task-hub.md");
   assert.match(hub, /^## Attention$/m);

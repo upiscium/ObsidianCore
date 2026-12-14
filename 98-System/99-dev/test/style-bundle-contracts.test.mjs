@@ -77,11 +77,6 @@ test("dynamic view buttons use Core primitives and Meta Bind variants remain sem
   assert.match(components, /\.mb-button\.oc-action > button\.mod-warning/);
   assert.match(components, /\.mb-button\.oc-action > button\.mod-plain/);
   assert.doesNotMatch(components, /\.oc-button--primary,\s*\n\.mb-button\.oc-action > button\s*\{/);
-  const tasks = read("98-System/04-view/tasks/task_table.js");
-  assert.match(tasks, /button\.classList\.add\("oc-button"\)/);
-  const finance = read("98-System/04-view/finance/budget_visualiser.js");
-  assert.match(finance, /cls: "oc-button"/);
-  assert.match(finance, /cls: "household-open-note-button oc-button oc-button--primary"/);
 });
 test("fixed dark token text/accent pairs meet the configured 4.5 contrast target", () => {
   const tokens = read("98-System/99-dev/styles/tokens.css");

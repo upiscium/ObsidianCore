@@ -437,13 +437,4 @@ test("AI HUB is only the proposal list; the Dashboard shows the count as a stat 
   const dashboard = read("98-System/02-embed/dashboard/ai.md");
   assert.match(dashboard, /```core-proposals\nmode: summary\n```/);
   assert.doesNotMatch(dashboard, /ai_dashboard_summary/);
-  const view = read("98-System/04-view/ai/proposal_table.js");
-  assert.match(view, /String\(page\?\.type \?\? ""\)\.trim\(\) === "knowledge-proposal"/);
-  assert.match(view, /String\(page\?\.file\?\.folder \?\? ""\) === ROOT/);
-  assert.match(view, /\["提案（開いて振り分け）", "分類", "日付"\]/);
-  // the card is built like the other Dashboard stat cards: caption + number inside an oc-panel
-  assert.match(view, /panel\.className = "oc-panel"/);
-  assert.match(view, /caption\.className = "oc-caption"/);
-  assert.match(view, /number\.className = "oc-number"/);
-  assert.match(view, /caption\.textContent = "承認待ちの提案"/);
 });
