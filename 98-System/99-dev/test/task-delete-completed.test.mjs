@@ -150,11 +150,11 @@ test("Task UI removes Cancel action, keeps legacy status compatibility, and wire
   const hub = read("98-System/02-embed/hub/task-hub.md");
   assert.match(hub, /05-task\/completed/);
   const completed = read("98-System/02-embed/05-task/completed.md");
-  assert.match(completed, /mode: "completed"/);
+  assert.match(completed, /```core-tasks\n(> )?mode: completed\n/);   // drawn by the views plugin
   for (const context of ["project", "workspace"]) {
     const source = read("98-System/02-embed/05-task/" + context + "-tasks.md");
-    assert.match(source, /mode: "completed"/);
-    assert.match(source, new RegExp(context + ": dv\\.current\\(\\)\\.file\\.link"));
+    assert.match(source, /mode: completed/);
+    assert.match(source, new RegExp(context + ": current"));
   }
 
   const code = read("98-System/01-script/delete_task.js");

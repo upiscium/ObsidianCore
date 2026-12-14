@@ -1,44 +1,34 @@
 > [!danger]- Overdue
-> ```dvjs
-> await dv.view("98-System/04-view/tasks/task_table", {
->   mode: "overdue",
->   project: dv.current().file.link,
->   emptyMessage: "期限切れのTaskはありません。"
-> });
+> ```core-tasks
+> mode: overdue
+> project: current
+> emptyMessage: 期限切れのTaskはありません。
 > ```
 
 > [!warning]- Today
-> ```dvjs
-> await dv.view("98-System/04-view/tasks/task_table", {
->   mode: "today",
->   project: dv.current().file.link,
->   emptyMessage: "今日が期限のTaskはありません。"
-> });
+> ```core-tasks
+> mode: today
+> project: current
+> emptyMessage: 今日が期限のTaskはありません。
 > ```
 
 > [!todo] Primary
-> ```dvjs
-> await dv.view("98-System/04-view/tasks/task_table", {
->   mode: "primary",
->   project: dv.current().file.link,
->   emptyMessage: "表示対象のTaskはありません。"
-> });
+> ```core-tasks
+> mode: primary
+> project: current
+> emptyMessage: 表示対象のTaskはありません。
 > ```
 
 > [!success]- Completed
-> ```dvjs
-> await dv.view("98-System/04-view/tasks/task_table", {
->   mode: "completed",
->   project: dv.current().file.link,
->   emptyMessage: "完了済みのTaskはありません。"
-> });
+> ```core-tasks
+> mode: completed
+> project: current
+> emptyMessage: 完了済みのTaskはありません。
 > ```
 
 > [!inbox]- Inbox
-> ```dvjs
-> await dv.view("98-System/04-view/tasks/task_table", {
->   mode: "inbox",
->   project: dv.current().file.link,
->   emptyMessage: "未整理のTaskはありません。"
-> });
+> ```core-tasks
+> mode: inbox
+> project: current
+> emptyMessage: 未整理のTaskはありません。
 > ```
