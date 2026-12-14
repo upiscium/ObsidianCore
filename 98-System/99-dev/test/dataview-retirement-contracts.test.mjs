@@ -22,6 +22,7 @@ const pluginDrawn = new Set([
   "98-System/04-view/projects/project_github_status",
   "98-System/04-view/projects/project_table",
   "98-System/04-view/projects/workspace_table",
+  "98-System/04-view/tasks/task_table",
 ]);
 
 function markdownFiles(directory) {
