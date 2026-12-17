@@ -131,7 +131,8 @@ test("Task template rendering strips template frontmatter and replaces the title
   assert.match(body, /^# Rendered Title$/m);
   assert.match(body, /task-note-meta/);
   assert.match(body, /task-dependency-controls/);
-  assert.match(body, /task_dependencies/);
+  assert.match(body, /```core-task-dependencies\n```/);   // drawn by the views plugin
+  assert.doesNotMatch(body, /dv\.view\(/);
   assert.doesNotMatch(body, /BUTTON\[task-add-dependency/);
 });
 
