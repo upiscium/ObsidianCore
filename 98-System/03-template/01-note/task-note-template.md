@@ -24,6 +24,5 @@ depends_on: []
 ```meta-bind-embed
 [[98-System/02-embed/01-button/task-dependency-controls|task-dependency-controls]]
 ```
-```dvjs
-await dv.view("98-System/04-view/task_dependencies");
+```core-task-dependencies
 ```
