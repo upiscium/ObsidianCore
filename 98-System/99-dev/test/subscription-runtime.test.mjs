@@ -392,21 +392,8 @@ test("USD yearly and interval subscriptions retain JPY posting amounts only in d
   assert.equal(U.yenExpenseAmount(interval), 3103);
 });
 
-test("USD subscription display shows original dollars and JPY estimate", () => {
-  const S = expression("98-System/05-lib/finance/subscription_view_utils.js");
-  assert.equal(S.amountLabel({ amount: 1234 }), "¥1,234");
-  assert.equal(S.amountLabel({ amount: 1234, currency: "JPY" }), "¥1,234");
-  assert.equal(S.amountLabel({ amount: null, currency: "JPY" }), "金額不正");
-  assert.equal(S.amountLabel({ amount: "", currency: "JPY" }), "金額不正");
-  assert.equal(S.amountLabel({ amount: "1,234", currency: "JPY" }), "¥1,234");
-  assert.equal(S.amountLabel({ amount: 1.234, currency: "USD", exchange_rate_jpy_per_usd: 155 }), "金額不正");
-  assert.equal(
-    S.amountLabel({ amount: 20, currency: "USD", exchange_rate_jpy_per_usd: 155 }),
-    "$20.00（約¥3,100）",
-  );
-  assert.match(S.amountLabel({ amount: 20, currency: "USD" }), /円換算レート未設定/);
-  assert.equal(S.amountLabel({ amount: 20, currency: "EUR" }), "通貨不正");
-  assert.match(read("98-System/04-view/finance/subscription_table.js"), /S\.amountLabel\(page\)/);
+// The table's amount labels (JPY / USD with the yen estimate) are drawn and tested by the views plugin.
+test("Subscription meta keeps the USD exchange-rate field", () => {
   assert.match(read("98-System/02-embed/00-meta/subscription-meta.md"), /exchange_rate_jpy_per_usd/);
 });
 

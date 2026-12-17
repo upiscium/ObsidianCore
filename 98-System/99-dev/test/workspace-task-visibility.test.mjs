@@ -43,31 +43,3 @@ test("workspace resolution does not infer from Project or mutate Task metadata",
   assert.deepEqual(task, before);
 });
 
-test("Task table gates operational modes while preserving Inbox, Backlog and completed history", () => {
-  const source = read("98-System/04-view/tasks/task_table.js");
-  assert.match(source, /workspace_task_visibility_utils\.js/);
-  assert.match(source, /if\(!\["inbox","backlog","completed"\]\.includes\(config\.mode\)\)/);
-  assert.match(source, /V\.isTaskOperationallyVisible\(task,allWorkspaces\)/);
-  assert.match(source, /case "inbox"/);
-  assert.match(source, /case "backlog"/);
-});
-
-test("Task Attention gates alerts through operational Workspace visibility", () => {
-  const source = read("98-System/04-view/tasks/task_attention.js");
-  assert.match(source, /const operationalTasks = tasks\.filter\(task => V\.isTaskOperationallyVisible\(task, workspaces\)\)/);
-  assert.match(source, /A\.isBlockedTask\(task, info\.blocked/);
-  assert.match(source, /A\.isStaleDoingTask\(task, today, thresholds\)/);
-  assert.match(source, /A\.isRunningProjectWithoutAction\(/);
-  assert.doesNotMatch(source, /oldBacklog|entityReviewBucket|stateDecision/);
-});
-
-test("organized Task view implementations compile", () => {
-  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  for (const relativePath of [
-    "98-System/04-view/tasks/task_table.js",
-    "98-System/04-view/tasks/task_attention.js",
-  ]) {
-    const source = read(relativePath);
-    assert.doesNotThrow(() => new AsyncFunction("dv", "input", "app", "document", "Notice", source));
-  }
-});

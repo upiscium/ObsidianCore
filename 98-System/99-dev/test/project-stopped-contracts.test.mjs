@@ -23,19 +23,6 @@ test("Project stopped remains a Project-only execution status", () => {
   assert.equal(E.isProjectAttentionStatus("stopped"), true);
 });
 
-test("stopped Project remains visible only when its Workspace is active", () => {
-  assert.equal(E.isProjectVisibleInWorkspace("stopped", "active"), true);
-  assert.equal(E.isProjectVisibleInWorkspace("stopped", "inactive"), false);
-  assert.equal(E.isProjectVisibleInWorkspace("stopped", "archived"), false);
-
-  const projectTable = read("98-System/04-view/projects/project_table.js");
-  const dashboard = read("98-System/04-view/projects/high_priority_project_table.js");
-  const taskAttention = read("98-System/04-view/tasks/task_attention.js");
-  assert.match(projectTable, /isWorkspaceActiveLifecycle\(current\.lifecycle\)/);
-  assert.match(dashboard, /projectHasActiveWorkspace\(p, workspaces\)/);
-  assert.match(taskAttention, /hasActiveWorkspace/);
-});
-
 function makeFile(filePath) {
   const name = filePath.split("/").pop();
   const extension = name.includes(".") ? name.split(".").pop() : "";

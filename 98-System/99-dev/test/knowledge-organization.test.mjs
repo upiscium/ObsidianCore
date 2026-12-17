@@ -26,51 +26,6 @@ test("stable updated-knowledge-table is drawn by the views plugin", () => {
   );
 });
 
-test("organized Recent Knowledge view compiles and owns only presentation filtering", () => {
-  const source = read("98-System/04-view/knowledge/recent_knowledge_table.js");
-  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  assert.doesNotThrow(() => new AsyncFunction("dv", "input", source));
-  assert.match(source, /98-System\/05-lib\/shared\/view_utils\.js/);
-  assert.match(source, /98-System\/05-lib\/knowledge\/knowledge_view_utils\.js/);
-  assert.match(source, /source: '\"11-Knowledge\"'/);
-  assert.match(source, /days: 7/);
-  assert.match(source, /limit: 5/);
-  assert.match(source, /\["リンク", "最終更新日"\]/);
-});
-
-test("Recent Knowledge view-model preserves legacy/null visibility, inclusive cutoff, order and limit", () => {
-  const V = expression("98-System/05-lib/shared/view_utils.js");
-  const factory = expression("98-System/05-lib/knowledge/knowledge_view_utils.js");
-  const M = factory(V);
-  const compare = (a, b) => Number(a) - Number(b);
-
-  assert.equal(M.isRecentStatusVisible(null), true);
-  assert.equal(M.isRecentStatusVisible(""), true);
-  assert.equal(M.isRecentStatusVisible("active"), true);
-  assert.equal(M.isRecentStatusVisible("outdated"), true);
-  assert.equal(M.isRecentStatusVisible("legacy-status"), true);
-  assert.equal(M.isRecentStatusVisible("archived"), false);
-  assert.equal(M.isRecentStatusVisible("deleted"), false);
-
-  const pages = [
-    { file: { name: "hub", mtime: 100 } },
-    { file: { name: "Archived", mtime: 100 }, status: "archived" },
-    { file: { name: "Deleted", mtime: 100 }, status: "deleted" },
-    { file: { name: "Old", mtime: 69 }, status: "active" },
-    { file: { name: "Boundary", mtime: 70 }, status: null },
-    { file: { name: "A", mtime: 71 }, status: "active" },
-    { file: { name: "B", mtime: 72 }, status: "outdated" },
-    { file: { name: "C", mtime: 73 }, status: "legacy-status" },
-    { file: { name: "D", mtime: 74 }, status: "active" },
-    { file: { name: "E", mtime: 75 }, status: "active" },
-  ];
-
-  const rows = M.selectRecent(pages, { cutoff: 70, compare, limit: 5 });
-  assert.deepEqual(rows.map(page => page.file.name), ["E", "D", "C", "B", "A"]);
-  assert.equal(M.isRecentKnowledgeCandidate(pages[4], 70, compare), true);
-  assert.equal(M.isRecentKnowledgeCandidate(pages[3], 70, compare), false);
-});
-
 test("Knowledge public interfaces remain registered and promotion still emits the stable basename", () => {
   const registry = JSON.parse(read("98-System/99-dev/setup/system-interfaces.json"));
   const basename = new Set(

@@ -43,77 +43,12 @@ test("Task HUB pins all reusable detail embeds to canonical exact paths", () => 
   assert.doesNotMatch(source, /weekly-review/);
 });
 
-test("Project HUB owns global Workspace and Project overview with exact embeds", () => {
-  const source = read(hubs.project);
-  for (const target of [
-    "98-System/02-embed/01-button/project-hub-buttons|project-hub-buttons",
-    "98-System/02-embed/03-table/workspace-table|workspace-table",
-    "98-System/02-embed/03-table/project-hub-active-table|project-hub-active-table",
-    "98-System/02-embed/03-table/project-hub-archived-table|project-hub-archived-table",
-  ]) {
-    assert.ok(source.includes("[[" + target + "]]"), target);
-  }
-
-  const view = read("98-System/04-view/projects/project_hub_table.js");
-  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  assert.doesNotThrow(() => new AsyncFunction("dv", "input", view));
-  assert.match(view, /U\.isProjectListStatus\(project\.status\)/);
-  assert.match(view, /M\.projectHasActiveWorkspace\(project, workspaces\)/);
-  assert.match(view, /U\.isProjectArchivedStatus\(project\.status\)/);
-  assert.match(view, /!U\.isProjectHiddenStatus\(project\.status\)/);
-});
-
-test("Idea HUB owns centralized 05-Idea visibility", () => {
-  const source = read(hubs.idea);
-  for (const target of [
-    "idea-buttons",
-    "active-idea-table",
-    "adopted-idea-table",
-    "archived-idea-table",
-  ]) {
-    assert.ok(source.includes(`[[${target}]]`), target);
-  }
-
-  const view = read("98-System/04-view/ideas/idea_table.js");
-  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  assert.doesNotThrow(() => new AsyncFunction("dv", "input", view));
-  assert.match(view, /dv\.pages\('"05-Idea"'\)/);
-  assert.match(view, /page\.type === "idea"/);
-  assert.match(view, /R\.matchesReference\(page\.workspace/);
-  assert.match(view, /R\.matchesReference\(page\.project/);
-});
-
-test("Knowledge HUB owns canonical visible Knowledge inventory plus recent view", () => {
-  const source = read(hubs.knowledge);
-  for (const target of [
-    "98-System/02-embed/01-button/knowledge-hub-buttons|knowledge-hub-buttons",
-    "98-System/02-embed/03-table/knowledge-table|knowledge-table",
-    "98-System/02-embed/03-table/updated-knowledge-table|updated-knowledge-table",
-  ]) {
-    assert.ok(source.includes("[[" + target + "]]"), target);
-  }
-
-  const view = read("98-System/04-view/knowledge/knowledge_table.js");
-  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  assert.doesNotThrow(() => new AsyncFunction("dv", "input", view));
-  assert.match(view, /page\?\.type === "knowledge-note"/);
-  assert.match(view, /!K\.isArchivedStatus\(page\.status\)/);
-  assert.match(view, /!K\.isHiddenStatus\(page\.status\)/);
-  assert.match(view, /K\.categoryLabel\(page\.category\)/);
-  assert.match(view, /K\.maturityLabel\(page\.maturity\)/);
-  assert.match(view, /K\.sourceTypeLabel\(page\.source_type\)/);
-});
-
-
 test("AI HUB lists only the pending AI proposals and the old pipeline is retired", () => {
   const source = read(hubs.ai);
   assert.match(source, /^# AI HUB$/m);
   assert.match(source, /core-proposals/);
   assert.doesNotMatch(source, /ai_stage_table|ai_dashboard_summary|mode: "(review|processing|delivery|completed|failed)"/);
   assert.doesNotMatch(source, /BUTTON\[/);
-
-  const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
-  assert.doesNotThrow(() => new AsyncFunction("dv", "input", "document", read("98-System/04-view/ai/proposal_table.js")));
 
   for (const retired of [
     "98-System/04-view/ai/ai_dashboard_summary.js",

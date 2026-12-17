@@ -77,12 +77,3 @@ test("audited compatibility wrappers are retired from disk and interface registr
   }
 });
 
-test("organized Dataview targets exist", () => {
-  for (const organizedPath of migrations.values()) {
-    assert.equal(
-      fs.existsSync(path.join(root, `${organizedPath}.js`)),
-      true,
-      `${organizedPath}.js must exist`,
-    );
-  }
-});

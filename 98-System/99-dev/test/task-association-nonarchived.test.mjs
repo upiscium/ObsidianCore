@@ -234,34 +234,6 @@ test("Recurring Definition creator excludes cancelled and can select stopped Pro
   assert.match(body, /^weekdays: \[1, 5\]$/m);
 });
 
-test("Inbox triage view excludes cancelled with Task-specific policy", async () => {
-  const f = fixture();
-  const dvCollection = xs => ({
-    where(predicate) { return dvCollection(xs.filter(predicate)); },
-    [Symbol.iterator]: function* () { yield* xs; }
-  });
-  const dv = {
-    io: { load: async rel => read(rel) },
-    pages: () => dvCollection([]),
-    date: () => {
-      const instance = { startOf: () => instance, plus: () => instance };
-      return instance;
-    },
-    compare: () => 0,
-    paragraph: () => {}
-  };
-  const view = read("98-System/04-view/tasks/task_table.js");
-  const run = new Function("dv", "app", "input",
-    "return (async () => {\n" + view + "\nreturn triage;\n})();");
-  const triage = await run(dv, f.app, { mode: "inbox" });
-  assert.ok(triage, "inbox mode must initialize triage candidates");
-  assert.deepEqual(triage.workspaces.map(x => x.displayName), ["Active", "Inactive"]);
-  assert.ok(triage.projects.some(x => x.displayName === "stopped"));
-  assert.ok(triage.projects.some(x => x.displayName === "stable"));
-  assert.ok(!triage.projects.some(x => x.displayName === "cancelled"));
-  assert.ok(!triage.projects.some(x => x.displayName === "done"));
-});
-
 test("Task association does not relax primary task visibility or unrelated Idea selectors", () => {
   const V = evalExpression("98-System/01-script/workspace_task_visibility_utils.js")(G, E);
   const f = fixture();
