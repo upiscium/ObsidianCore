@@ -432,9 +432,9 @@ test("Project and Workspace Entries end with a collapsed System Zone rename cont
   );
 
   assert.match(projectButtons, /id: rename-project/);
-  assert.match(projectButtons, /templateFile: "98-System\/00-command\/rename_entity\.md"/);
+  assert.match(projectButtons, /^  command: upiscium-core-entities:rename-entity$/m);
   assert.match(workspaceButtons, /id: rename-workspace/);
-  assert.match(workspaceButtons, /templateFile: "98-System\/00-command\/rename_entity\.md"/);
+  assert.match(workspaceButtons, /^  command: upiscium-core-entities:rename-entity$/m);
 });
 
 test("Vault config keeps Obsidian automatic internal-link updates enabled", () => {

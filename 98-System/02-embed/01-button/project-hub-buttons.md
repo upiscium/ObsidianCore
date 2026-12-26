@@ -6,7 +6,7 @@ hidden: true
 label: "Create workspace"
 id: hub-create-workspace
 action:
-  type: "runTemplaterFile"
-  templateFile: "98-System/00-command/create_workspace"
+  type: command
+  command: upiscium-core-entities:create-workspace
 ```
 `BUTTON[hub-create-workspace]`

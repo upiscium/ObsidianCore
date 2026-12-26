@@ -130,7 +130,7 @@ test("Task UI removes Cancel action, keeps legacy status compatibility, and wire
   assert.match(metadata, /BUTTON\[task-status-todo, task-status-doing, task-status-done\]/);
   assert.doesNotMatch(metadata, /task-status-cancelled/);
   assert.match(metadata, /id: task-delete/);
-  assert.match(metadata, /style: destructive[\s\S]*?delete_task\.md/);
+  assert.match(metadata, /style: destructive[\s\S]*?command: upiscium-core-tasks:delete-task$/m);
 
   const taskMeta = new Function('"use strict"; return (' +
     read("98-System/01-script/task_meta_utils.js") + ');')();

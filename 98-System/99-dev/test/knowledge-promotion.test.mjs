@@ -345,7 +345,7 @@ test("Project, Workspace and Idea metadata share the Knowledge promotion control
   assert.match(workspaceMeta, /\[\[knowledge-promotion-button\]\]/);
   assert.match(ideaMeta, /\[\[knowledge-promotion-button\]\]/);
   assert.match(control, /id: promote-to-knowledge/);
-  assert.match(control, /templateFile: "98-System\/00-command\/promote_to_knowledge\.md"/);
+  assert.match(control, /^  command: upiscium-core-review:promote-to-knowledge$/m);
   assert.match(command, /tp\.user\.promote_to_knowledge\(tp\)/);
 });
 
@@ -447,7 +447,7 @@ test("the proposal metadata embed carries the promotion control and is registere
   const meta = fs.readFileSync(path.join(root, "98-System/02-embed/00-meta/knowledge-proposal-meta.md"), "utf8");
   assert.match(meta, /\[\[proposal-actions\]\]/);
   const actions = fs.readFileSync(path.join(root, "98-System/02-embed/01-button/proposal-actions.md"), "utf8");
-  assert.match(actions, /id: proposal-promote-to-knowledge[\s\S]*?templateFile: "98-System\/00-command\/promote_to_knowledge\.md"/);
+  assert.match(actions, /id: proposal-promote-to-knowledge[\s\S]*?command: upiscium-core-review:promote-to-knowledge/);
   const registry = JSON.parse(fs.readFileSync(path.join(root, "98-System/99-dev/setup/system-interfaces.json"), "utf8"));
   const basename = new Set(
     registry.groups.filter(group => group.resolution === "basename").flatMap(group => group.paths ?? [])

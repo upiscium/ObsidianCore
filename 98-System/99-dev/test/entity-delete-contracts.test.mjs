@@ -142,7 +142,7 @@ test("Project and Workspace System Zones wire to the canonical folder-trash scri
   for (const type of ["project", "workspace"]) {
     const buttons = fs.readFileSync("98-System/02-embed/01-button/" + type + "-system-buttons.md", "utf8");
     assert.match(buttons, new RegExp("id: delete-" + type));
-    assert.match(buttons, /templateFile: "98-System\/00-command\/delete_entity.md"/);
+    assert.match(buttons, /^  command: upiscium-core-entities:delete-entity$/m);
     assert.match(buttons, /style: destructive/);
     assert.match(buttons, /フォルダ全体/);
     assert.match(buttons, /ゴミ箱/);

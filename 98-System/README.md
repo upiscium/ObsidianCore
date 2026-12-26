@@ -5,7 +5,7 @@ remain in their existing numbered data folders. This map is not a migration.
 
 | Location | Current responsibility | Refactoring boundary |
 | --- | --- | --- |
-| `00-command/` | Templater commands referenced by buttons | Keep public paths stable |
+| `00-command/` | Templater commands. Buttons use them only where no plugin command exists (recurring Tasks, subscriptions, Create knowledge, Monthly note); the other buttons run the commands of `upiscium-core-tasks` / `-entities` / `-review` / `-ledger` / `-doctor-fix`, which must be enabled on each device | Keep public paths stable |
 | `01-script/` | Templater/QuickAdd scripts and utility implementations | Preserve registered function names; split internals gradually |
 | `02-embed/` | Metadata controls, buttons, sections, table wrappers | Preserve public embeds such as knowledge-meta |
 | `03-template/` | Initial note content and startup templates | Do not silently change note schema or plugin registrations |

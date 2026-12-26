@@ -6,8 +6,8 @@ class: oc-action
 hidden: true
 id: rename-workspace
 action:
-  type: "runTemplaterFile"
-  templateFile: "98-System/00-command/rename_entity.md"
+  type: command
+  command: upiscium-core-entities:rename-entity
 ```
 `BUTTON[rename-workspace]`
 
@@ -19,8 +19,8 @@ class: oc-action
 hidden: true
 id: delete-workspace
 action:
-  type: "runTemplaterFile"
-  templateFile: "98-System/00-command/delete_entity.md"
+  type: command
+  command: upiscium-core-entities:delete-entity
 ```
 **注意:** このWorkspaceフォルダ全体（配下のNoteを含む）をゴミ箱へ移動します。別フォルダのProjectは残ります。
 

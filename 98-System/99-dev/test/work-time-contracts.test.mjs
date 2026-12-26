@@ -259,8 +259,8 @@ test("Daily, Monthly, and Dashboard expose the work tracker", () => {
   assert.match(workFinance, /\[\[work-summary\]\]/);
   assert.match(buttons, /id: add-work/);
   assert.match(buttons, /id: manage-workplaces/);
-  assert.match(buttons, /98-System\/00-command\/add_work\.md/);
-  assert.match(buttons, /98-System\/00-command\/manage_workplaces\.md/);
+  assert.match(buttons, /^  command: upiscium-core-ledger:add-work$/m);
+  assert.match(buttons, /^  command: upiscium-core-ledger:manage-workplaces$/m);
   assert.match(command, /tp\.user\.add_work\(tp\)/);
   assert.match(command, /Platform\?\.isMobile/);
   const manageCommand = read("98-System/00-command/manage_workplaces.md");

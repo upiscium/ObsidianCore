@@ -29,8 +29,8 @@ style: primary
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/adopt_idea.md"
+  type: command
+  command: upiscium-core-entities:adopt-idea
 ```
 
 ```meta-bind-button
@@ -41,8 +41,8 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/archive_idea.md"
+  type: command
+  command: upiscium-core-entities:archive-idea
 ```
 
 ```meta-bind-button
@@ -53,8 +53,8 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/cancel_idea_adoption.md"
+  type: command
+  command: upiscium-core-entities:cancel-idea-adoption
 ```
 
 ```meta-bind-button
@@ -65,6 +65,6 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/select_idea_context.md"
+  type: command
+  command: upiscium-core-entities:set-idea-context
 ```

@@ -6,8 +6,8 @@ id: add-work
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/add_work.md"
+  type: command
+  command: upiscium-core-ledger:add-work
 ```
 ```meta-bind-button
 style: default
@@ -17,7 +17,7 @@ id: manage-workplaces
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/manage_workplaces.md"
+  type: command
+  command: upiscium-core-ledger:manage-workplaces
 ```
 `BUTTON[add-work, manage-workplaces]`
