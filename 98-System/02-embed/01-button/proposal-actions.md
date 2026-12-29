@@ -8,8 +8,8 @@ style: primary
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/promote_to_knowledge.md"
+  type: command
+  command: upiscium-core-review:promote-to-knowledge
 ```
 
 ```meta-bind-button
@@ -20,8 +20,8 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/keep_proposal_as_idea.md"
+  type: command
+  command: upiscium-core-review:keep-proposal-as-idea
 ```
 
 ```meta-bind-button
@@ -32,6 +32,6 @@ style: destructive
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/discard_proposal.md"
+  type: command
+  command: upiscium-core-review:discard-proposal
 ```

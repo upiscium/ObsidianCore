@@ -154,6 +154,6 @@ test("Task metadata embed exposes the reschedule action", () => {
   const command = fs.readFileSync(path.join(root, "98-System/00-command/reschedule_task.md"), "utf8");
   assert.match(embed, /BUTTON\[task-reschedule\]/);
   assert.match(embed, /id: task-reschedule/);
-  assert.match(embed, /templateFile: "98-System\/00-command\/reschedule_task\.md"/);
+  assert.match(embed, /^  command: upiscium-core-tasks:reschedule-task$/m);
   assert.match(command, /tp\.user\.reschedule_task\(tp\)/);
 });

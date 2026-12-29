@@ -142,8 +142,8 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/select_task_context.md"
+  type: command
+  command: upiscium-core-tasks:set-task-context
 ```
 
 ```meta-bind-button
@@ -154,8 +154,8 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/reschedule_task.md"
+  type: command
+  command: upiscium-core-tasks:reschedule-task
 ```
 
 ```meta-bind-button
@@ -166,8 +166,8 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/add_task_dependency.md"
+  type: command
+  command: upiscium-core-tasks:add-parent-dependency
 ```
 
 ```meta-bind-button
@@ -178,8 +178,8 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/add_child_task_dependency.md"
+  type: command
+  command: upiscium-core-tasks:add-child-dependency
 ```
 
 ```meta-bind-button
@@ -190,8 +190,8 @@ style: default
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/remove_task_dependency.md"
+  type: command
+  command: upiscium-core-tasks:remove-dependency
 ```
 
 ```meta-bind-button
@@ -202,6 +202,6 @@ style: destructive
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/delete_task.md"
+  type: command
+  command: upiscium-core-tasks:delete-task
 ```

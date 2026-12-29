@@ -48,14 +48,14 @@ const expectedButtons = new Map([
   ["generate-recurring-tasks", { label: "Generate recurring", icon: "refresh-cw", type: "runTemplaterFile", targetKey: "templateFile", target: "98-System/00-command/generate_recurring_tasks.md" }],
   ["open-daily-note", { label: "Daily note", icon: "calendar-days", type: "command", targetKey: "command", target: "daily-notes" }],
   ["open-monthly-note", { label: "Monthly note", icon: "calendar-days", type: "runTemplaterFile", targetKey: "templateFile", target: "98-System/00-command/open_monthly_note.md" }],
-  ["create-workspace", { label: "Create workspace", icon: "folder-plus", type: "runTemplaterFile", targetKey: "templateFile", target: "98-System/00-command/create_workspace" }],
+  ["create-workspace", { label: "Create workspace", icon: "folder-plus", type: "command", targetKey: "command", target: "upiscium-core-entities:create-workspace" }],
   ["open-project-hub", { label: "Project HUB", icon: "link", type: "open", targetKey: "link", target: "98-System/02-embed/hub/project-hub" }],
   ["create-knowledge", { label: "Create knowledge", icon: "brain", type: "runTemplaterFile", targetKey: "templateFile", target: "98-System/00-command/create_knowledge" }],
   ["open-knowledge-hub", { label: "Knowledge HUB", icon: "link", type: "open", targetKey: "link", target: "98-System/02-embed/hub/knowledge-hub" }],
   ["open-ai-hub", { label: "AI HUB", icon: "bot", type: "open", targetKey: "link", target: "98-System/02-embed/hub/ai-hub" }],
   ["sync-subscriptions", { label: "Sync", icon: "refresh-cw", type: "runTemplaterFile", targetKey: "templateFile", target: "98-System/00-command/sync_subscriptions.md" }],
   ["create-subscription", { label: "Add subscription", icon: "plus", type: "runTemplaterFile", targetKey: "templateFile", target: "98-System/00-command/create_subscription.md" }],
-  ["system-doctor-safe-fix", { label: "System Doctor Safe Fix", icon: "wrench", type: "runTemplaterFile", targetKey: "templateFile", target: "98-System/00-command/system_doctor_safe_fix.md" }],
+  ["system-doctor-safe-fix", { label: "System Doctor Safe Fix", icon: "wrench", type: "command", targetKey: "command", target: "upiscium-core-doctor-fix:run-safe-fixes" }],
 ]);
 
 function definitions(source) {
@@ -160,14 +160,14 @@ test("all section controls including Add work appear exactly once and in the exi
   assert.equal(new Set(ids).size, 15);
 });
 
-test("Add work keeps its existing primary action and Templater command", () => {
+test("Add work keeps its existing primary action and runs the Ledger plugin command", () => {
   const work = read(`${buttonRoot}/work-buttons.md`);
   assert.deepEqual(displayedIds(work), ["add-work", "manage-workplaces"]);
   assert.equal(definitions(work).length, 2);
   assert.match(work, /^style: primary$/m);
   assert.match(work, /^class: oc-action$/m);
-  assert.match(work, /^  templateFile: "98-System\/00-command\/add_work\.md"$/m);
-  assert.match(work, /^  templateFile: "98-System\/00-command\/manage_workplaces\.md"$/m);
+  assert.match(work, /^  command: upiscium-core-ledger:add-work$/m);
+  assert.match(work, /^  command: upiscium-core-ledger:manage-workplaces$/m);
   assert.ok(section("Today").includes("[[work-buttons]]"));
   assert.ok(section("Work & Finance").includes("[[work-summary]]"));
 });

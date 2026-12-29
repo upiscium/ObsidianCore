@@ -6,8 +6,8 @@ id: create-idea
 class: oc-action
 hidden: true
 action:
-  type: "runTemplaterFile"
-  templateFile: "98-System/00-command/create_idea.md"
+  type: command
+  command: upiscium-core-entities:create-idea
 ```
 ```meta-bind-button
 style: default

@@ -404,16 +404,16 @@ test("the proposal note shows only the three buttons and the new commands are re
     /^`BUTTON\[proposal-promote-to-knowledge, proposal-keep-as-idea, proposal-discard\]`/m,
     "all three decisions on one line");
   for (const [id, command, style] of [
-    ["proposal-promote-to-knowledge", "promote_to_knowledge", "primary"],
-    ["proposal-keep-as-idea", "keep_proposal_as_idea", "default"],
-    ["proposal-discard", "discard_proposal", "destructive"],
+    ["proposal-promote-to-knowledge", "promote-to-knowledge", "primary"],
+    ["proposal-keep-as-idea", "keep-proposal-as-idea", "default"],
+    ["proposal-discard", "discard-proposal", "destructive"],
   ]) {
     const block = actions.match(new RegExp("```meta-bind-button\\n(id: " + id + "\\n[\\s\\S]*?)\\n```"))?.[1];
     assert.ok(block, id);
     assert.match(block, /^class: oc-action$/m);
     assert.match(block, /^hidden: true$/m);
     assert.match(block, new RegExp(`^style: ${style}$`, "m"));
-    assert.ok(block.includes(`98-System/00-command/${command}.md`), id);
+    assert.match(block, new RegExp(`^  command: upiscium-core-review:${command}$`, "m"), id);
   }
   for (const [command, fn] of [["keep_proposal_as_idea", "keep_proposal_as_idea"], ["discard_proposal", "discard_proposal"]]) {
     assert.match(read(`98-System/00-command/${command}.md`), new RegExp(`tp\\.user\\.${fn}\\(tp\\)`));

@@ -6,8 +6,8 @@ class: oc-action
 hidden: true
 id: create-workspace-note
 action:
-  type: "runTemplaterFile"
-  templateFile: "98-System/00-command/create_workspace_note"
+  type: command
+  command: upiscium-core-entities:create-workspace-note
 ```
 ```meta-bind-button
 style: primary
@@ -28,6 +28,6 @@ class: oc-action
 hidden: true
 id: create-workspace-project
 action:
-  type: "runTemplaterFile"
-  templateFile: "98-System/00-command/create_workspace_project"
+  type: command
+  command: upiscium-core-entities:create-workspace-project
 ```

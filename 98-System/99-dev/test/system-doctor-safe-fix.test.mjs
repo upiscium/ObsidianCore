@@ -179,7 +179,7 @@ test("real Safe Fix flow repairs a fake Vault only after preview and Apply", asy
   }
 });
 
-test("Dashboard exposes Safe Fix through the Templater command", () => {
+test("Dashboard exposes Safe Fix through the Doctor Fix plugin command", () => {
   const dashboard = fs.readFileSync(path.join(root, "Dashboard.md"), "utf8");
   const system = fs.readFileSync(path.join(root, "98-System/02-embed/dashboard/system.md"), "utf8");
   const buttons = fs.readFileSync(path.join(root, "98-System/02-embed/01-button/dashboard-system-buttons.md"), "utf8");
@@ -188,6 +188,6 @@ test("Dashboard exposes Safe Fix through the Templater command", () => {
   assert.match(system, /\[\[dashboard-system-buttons\]\]/);
   assert.match(buttons, /BUTTON\[system-doctor-safe-fix\]/);
   assert.match(buttons, /id: system-doctor-safe-fix/);
-  assert.match(buttons, /system_doctor_safe_fix\.md/);
+  assert.match(buttons, /^  command: upiscium-core-doctor-fix:run-safe-fixes$/m);
   assert.match(command, /tp\.user\.system_doctor_safe_fix\(tp\)/);
 });

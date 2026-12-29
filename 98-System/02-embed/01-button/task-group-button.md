@@ -6,6 +6,6 @@ style: primary
 class: oc-action
 hidden: false
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/select_task_context.md"
+  type: command
+  command: upiscium-core-tasks:set-task-context
 ```

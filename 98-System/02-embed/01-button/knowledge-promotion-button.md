@@ -8,6 +8,6 @@ style: primary
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/promote_to_knowledge.md"
+  type: command
+  command: upiscium-core-review:promote-to-knowledge
 ```

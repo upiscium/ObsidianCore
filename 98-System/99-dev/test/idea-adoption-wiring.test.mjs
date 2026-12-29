@@ -84,7 +84,7 @@ test("Idea UI uses command transitions, read-only adoption fields and no status-
   assert.match(ui, /VIEW\[\{adopted_project\}\]\[text\]/);
   assert.match(ui, /VIEW\[\{adopted_at\}\]\[text\]/);
   assert.match(ui, /idea-adoption#Legacy metadata repair/);
-  for (const [file] of commandPaths) assert.match(ui, new RegExp(file.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  for (const command of ["adopt-idea", "cancel-idea-adoption", "archive-idea"]) assert.match(ui, new RegExp(`^  command: upiscium-core-entities:${command}$`, "m"));
   assert.doesNotMatch(read("98-System/02-embed/01-button/idea-buttons.md"), /bindTarget: status|value: adopted/);
 });
 

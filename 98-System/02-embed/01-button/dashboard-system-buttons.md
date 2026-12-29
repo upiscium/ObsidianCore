@@ -6,7 +6,7 @@ id: system-doctor-safe-fix
 class: oc-action
 hidden: true
 action:
-  type: runTemplaterFile
-  templateFile: "98-System/00-command/system_doctor_safe_fix.md"
+  type: command
+  command: upiscium-core-doctor-fix:run-safe-fixes
 ```
 `BUTTON[system-doctor-safe-fix]`
